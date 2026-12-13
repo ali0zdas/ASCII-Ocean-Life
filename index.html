@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>ascii ocean · whale shark, manta rays & megafauna</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600&family=Montserrat:wght@300;400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/pages/hud.css" />
+  </head>
+  <body>
+    <canvas id="ocean" aria-label="Interactive ASCII ocean simulation with whale shark, manta rays, leatherback sea turtle, jellyfish, octopus, and orca"></canvas>
+
+    <header class="top-bar" data-ui>
+      <div class="brand-pill">
+        <span class="brand-title">ascii ocean</span>
+        <span class="brand-sub">9 marine species · click water to splash</span>
+      </div>
+      <nav class="nav-pill" aria-label="Views">
+        <a href="/blueprints">Blueprints Atlas</a>
+        <a href="/dark">Dark</a>
+        <a href="/light">Paper</a>
+        <button type="button" id="btn-zen" title="Hide controls (H)">Zen [H]</button>
+      </nav>
+    </header>
+
+    <aside class="dock" data-ui aria-label="Simulation controls">
+      <div class="dock-row">
+        <div class="dock-group" role="group" aria-label="Curated scenes">
+          <span class="dock-label">Scene</span>
+          <button type="button" class="chip" data-preset="pelagic" aria-pressed="true">Pelagic Giants</button>
+          <button type="button" class="chip" data-preset="whale_solo" aria-pressed="false">Whale Shark Solo</button>
+          <button type="button" class="chip" data-preset="rays" aria-pressed="false">Ray Fever (4)</button>
+          <button type="button" class="chip" data-preset="turtle_solo" aria-pressed="false">Leatherback Solo</button>
+          <button type="button" class="chip" data-preset="wow" aria-pressed="false">Abyssal WOW</button>
+          <button type="button" class="chip" data-preset="all" aria-pressed="false">All 9</button>
+        </div>
+
+        <div class="dock-group" role="group" aria-label="Display options">
+          <button type="button" class="chip" id="btn-theme" aria-pressed="false">Theme: Dark</button>
+          <button type="button" class="chip" id="btn-stage" aria-pressed="false">Stage: Full</button>
+          <button type="button" class="chip" id="btn-fish" aria-pressed="true">Fish: On</button>
+        </div>
+      </div>
+
+      <div class="dock-row species-row">
+        <div class="dock-group" id="species-chips" role="group" aria-label="Toggle individual species"></div>
+      </div>
+
+      <div class="caption-line">
+        <span id="species-blurb">Whale Shark, Giant Oceanic Manta, Spotted Eagle Ray &amp; Leatherback Sea Turtle gliding through schooling fish.</span>
+        <span>Shift+Click a species to view solo</span>
+      </div>
+    </aside>
+
+    <button type="button" class="zen-restore" id="btn-restore" data-ui>Show Controls [H]</button>
+
+    <script type="module" src="/demo.ts"></script>
+  </body>
+</html>

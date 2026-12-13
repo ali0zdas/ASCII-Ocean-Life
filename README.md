@@ -19,6 +19,10 @@
 </p>
 
 <p align="center">
+  🌐 <a href="https://ali0zdas.github.io/ASCII-Ocean-Life/"><strong>Live demo</strong></a>
+</p>
+
+<p align="center">
   <img src="./assets/readme/stage.png" width="100%" alt="Actual still frames from the stage: a whale shark (left) and a giant oceanic manta ray (right), each body built entirely from ASCII glyphs on a dark grid.">
 </p>
 
@@ -94,6 +98,11 @@ Open the printed local URL, then:
 | `/blueprints` | Editorial 10-plate showcase and clickable 3×3 Species Atlas |
 | `/dark` | Pure full-screen obsidian stage |
 | `/light` | Pure full-screen graphite-on-paper stage |
+
+In production these routes are served from the `gh-pages` branch at
+<https://ali0zdas.github.io/ASCII-Ocean-Life/> (relative base `./`, so the
+build works under the project subpath). To redeploy: `npm run build`, then
+publish `dist/` to the `gh-pages` branch.
 
 | Parameter | Example | Effect |
 |---|---|---|

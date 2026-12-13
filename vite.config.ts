@@ -20,6 +20,9 @@ function cleanUrls(): Plugin {
 }
 
 export default defineConfig({
+  // Relative base so the production build works both locally and under the
+  // GitHub Pages project subpath (/ASCII-Ocean-Life/) from the gh-pages branch.
+  base: "./",
   plugins: [cleanUrls()],
   build: {
     rollupOptions: {

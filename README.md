@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  🌐 <a href="https://ali0zdas.github.io/ASCII-Ocean-Life/"><strong>Live demo</strong></a>
+  🌐 <a href="https://aliozdas.is-a.dev/ASCII-Ocean-Life/"><strong>Live demo</strong></a>
 </p>
 
 <p align="center">
@@ -100,7 +100,7 @@ Open the printed local URL, then:
 | `/light` | Pure full-screen graphite-on-paper stage |
 
 In production these routes are served from the `gh-pages` branch at
-<https://ali0zdas.github.io/ASCII-Ocean-Life/> (relative base `./`, so the
+<https://aliozdas.is-a.dev/ASCII-Ocean-Life/> (relative base `./`, so the
 build works under the project subpath). To redeploy: `npm run build`, then
 publish `dist/` to the `gh-pages` branch.
 

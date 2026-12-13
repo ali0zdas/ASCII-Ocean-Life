@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ascii ocean · blueprints &amp; 9-species atlas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600&family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="./assets/blueprints-Bsr45I5M.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/query-Tvp5xWzZ.js">
+    <link rel="stylesheet" crossorigin href="./assets/blueprints-CDwu2vKF.css">
+  </head>
+  <body>
+    <header class="meta">
+      <span>ascii ocean · blueprints · 10 fig.</span>
+      <nav aria-label="Primary">
+        <a href="./index.html">Interactive Stage</a>
+        <a href="./light.html">Paper</a>
+        <a href="./dark.html">Dark</a>
+        <a href="./blueprints.html" aria-current="page">Blueprints</a>
+      </nav>
+    </header>
+    <section class="intro">
+      <span class="mono-label">Blueprints &amp; Marine Atlas</span>
+      <h1>From twenty points to nine ocean giants.</h1>
+      <p class="lede">
+        Built in the spirit of <em>ascii-sharks</em>: a zero-dependency ASCII grid engine extended with 3D mobuliform wingbeats, rigid seven-keeled sea turtle carapaces, bioluminescent pulsing jellyfish domes, chromatophore cephalopods, and countershaded apex whales.
+      </p>
+    </section>
+    <main class="board">
+      <figure class="plate">
+        <figcaption>
+          <div class="head">
+            <span class="mono-label">Fig. 01 · Species Atlas · 3×3</span>
+            <h2>Nine distinct ocean silhouettes.</h2>
+          </div>
+          <div class="note">
+            <p>Each species uses its own parametric anatomy, locomotion physics, and surface pattern generator. Click any frame to launch it solo on the full-screen stage.</p>
+          </div>
+        </figcaption>
+        <div class="stage cells">
+          <a class="cell" href="./index.html?creatures=whale_shark">
+            <canvas data-fig="species-whale_shark" aria-hidden="true"></canvas>
+            <span class="mono-label solo-hint">Open Solo ↗</span>
+            <span class="mono-label tag">01 · Whale Shark</span>
+            <span class="mono-label subtag">R. typus</span>
+          </a>
+          <a class="cell" href="./index.html?creatures=manta_ray">
+            <canvas data-fig="species-manta_ray" aria-hidden="true"></canvas>
+            <span class="mono-label solo-hint">Open Solo ↗</span>
+            <span class="mono-label tag">02 · Giant Manta Ray</span>
+            <span class="mono-label subtag">M. birostris</span>
+          </a>
+          <a class="cell" href="./index.html?creatures=eagle_ray">
+            <canvas data-fig="species-eagle_ray" aria-hidden="true"></canvas>
+            <span class="mono-label solo-hint">Open Solo ↗</span>
+            <span class="mono-label tag">03 · Spotted Eagle Ray</span>
+            <span class="mono-label subtag">A. narinari</span>
+          </a>
+          <a class="cell" href="./index.html?creatures=ribbontail_ray">
+            <canvas data-fig="species-ribbontail_ray" aria-hidden="true"></canvas>
+            <span class="mono-label solo-hint">Open Solo ↗</span>
+            <span class="mono-label tag">04 · Blue-Spotted Ribbontail</span>
+            <span class="mono-label subtag">T. lymma</span>
+          </a>
+          <a class="cell" href="./index.html?creatures=honeycomb_ray">
+            <canvas data-fig="species-honeycomb_ray" aria-hidden="true"></canvas>
+            <span class="mono-label solo-hint">Open Solo ↗</span>
+            <span class="mono-label tag">05 · Honeycomb Whipray</span>
+            <span class="mono-label subtag">H. uarnak</span>
+          </a>
+          <a class="cell" href="./index.html?creatures=leatherback">
+            <canvas data-fig="species-leatherback" aria-hidden="true"></canvas>
+            <span class="mono-label solo-hint">Open Solo ↗</span>
+            <span class="mono-label tag">06 · Leatherback Turtle</span>
+            <span class="mono-label subtag">D. coriacea</span>
+          </a>
+          <a class="cell" href="./index.html?creatures=jellyfish">
+            <canvas data-fig="species-jellyfish" aria-hidden="true"></canvas>
+            <span class="mono-label solo-hint">Open Solo ↗</span>
+            <span class="mono-label tag">07 · Bioluminescent Jelly</span>
+            <span class="mono-label subtag">Chrysaora</span>
+          </a>
+          <a class="cell" href="./index.html?creatures=octopus">
+            <canvas data-fig="species-octopus" aria-hidden="true"></canvas>
+            <span class="mono-label solo-hint">Open Solo ↗</span>
+            <span class="mono-label tag">08 · Giant Pacific Octopus</span>
+            <span class="mono-label subtag">E. dofleini</span>
+          </a>
+          <a class="cell" href="./index.html?creatures=orca">
+            <canvas data-fig="species-orca" aria-hidden="true"></canvas>
+            <span class="mono-label solo-hint">Open Solo ↗</span>
+            <span class="mono-label tag">09 · Orca</span>
+            <span class="mono-label subtag">O. orca</span>
+          </a>
+        </div>
+      </figure>
+
+      <figure class="plate">
+        <figcaption>
+          <div class="head">
+            <span class="mono-label">Fig. 02 · Spine · Whale Shark</span>
+            <h2>Twenty articulated joints.</h2>
+          </div>
+          <div class="note">
+            <p>Only the head is steered. Each spine joint follows the one ahead under a species-tuned stiffness limit, keeping the broad whale shark snout rock-steady while the tail sweeps majestically.</p>
+          </div>
+        </figcaption>
+        <div class="stage"><canvas data-fig="spine" aria-hidden="true"></canvas><span class="mono-label tag">Fig. 02 · Spine</span></div>
+      </figure>
+
+      <figure class="plate">
+        <figcaption>
+          <div class="head">
+            <span class="mono-label">Fig. 03 · Silhouette</span>
+            <h2>Beveled snout, hydrofoil fins, crescent tail.</h2>
+          </div>
+          <div class="note">
+            <p>Five sub-cell samples per grid cell distinguish solid hide from anti-aliased punctuation edges, sculpting curved pectorals and asymmetrical lunate tail lobes.</p>
+          </div>
+        </figcaption>
+        <div class="stage"><canvas data-fig="silhouette" aria-hidden="true"></canvas><span class="mono-label tag">Fig. 03 · Silhouette</span></div>
+      </figure>
+
+      <figure class="plate">
+        <figcaption>
+          <div class="head">
+            <span class="mono-label">Fig. 04 · Shade</span>
+            <h2>Three dermal ridges in top-left light.</h2>
+          </div>
+          <div class="note">
+            <p>Directional top-left illumination sculpts the rounded dorsal cross-section, catching specular highlights along three longitudinal ridges and the tall first dorsal fin.</p>
+          </div>
+        </figcaption>
+        <div class="stage"><canvas data-fig="shaded" aria-hidden="true"></canvas><span class="mono-label tag">Fig. 04 · Shade</span></div>
+      </figure>
+
+      <figure class="plate">
+        <figcaption>
+          <div class="head">
+            <span class="mono-label">Fig. 05 · Glyphs &amp; Constellation Skin</span>
+            <h2>Density is light; spots ride the hide.</h2>
+          </div>
+          <div class="note">
+            <p>Each cell draws a character from the density ramp, overlaid with body-anchored checkerboard bars, luminous pale spots down the pectorals, fine head flecks, and the filter-feeding mouth line.</p>
+            <div class="ramp" aria-label="Glyph ramp from light to shadow">
+              <span class="mono-label">Light</span>
+              <code>: ; t % S X 8 # @</code>
+              <span class="mono-label">Shadow</span>
+            </div>
+          </div>
+        </figcaption>
+        <div class="stage"><canvas data-fig="glyphs" aria-hidden="true"></canvas><span class="mono-label tag">Fig. 05 · Whale Shark · Full</span></div>
+      </figure>
+
+      <figure class="plate">
+        <figcaption>
+          <div class="head">
+            <span class="mono-label">Fig. 06 · Ray Flight &amp; Avian Rowing</span>
+            <h2>Three ways to fly underwater.</h2>
+          </div>
+          <div class="note">
+            <p>Giant Mantas and Spotted Eagle Rays roll 3D sinusoidal waves down their wingtips while keeping their discs steady; the Leatherback Sea Turtle rows synchronized front hydrofoils around a rigid seven-keeled shell.</p>
+          </div>
+        </figcaption>
+        <div class="stage"><canvas data-fig="flight" aria-hidden="true"></canvas><span class="mono-label tag">Fig. 06 · Manta · Eagle Ray · Leatherback</span></div>
+      </figure>
+
+      <figure class="plate">
+        <figcaption>
+          <div class="head">
+            <span class="mono-label">Fig. 07 · Field</span>
+            <h2>Wingtip vortices &amp; diffusing wakes.</h2>
+          </div>
+          <div class="note">
+            <p>Every cell averages its four neighbours and decays. Sweep your pointer across the black grid to paint luminous cyan ripples.</p>
+          </div>
+        </figcaption>
+        <div class="stage"><canvas data-fig="field" aria-hidden="true"></canvas><span class="mono-label tag">Fig. 07 · Wake Field</span></div>
+      </figure>
+
+      <figure class="plate">
+        <figcaption>
+          <div class="head">
+            <span class="mono-label">Fig. 08 · Agents · 1987</span>
+            <h2>Five schooling fish species.</h2>
+          </div>
+          <div class="note">
+            <p>Reynolds boids in Couzin zones: sardines spin into rotating bait balls, anchovies stream in ribbons, and alarm spreads as a wave of agitation around passing megafauna.</p>
+          </div>
+        </figcaption>
+        <div class="stage"><canvas data-fig="agents" aria-hidden="true"></canvas><span class="mono-label tag">Fig. 08 · Schooling Boids</span></div>
+      </figure>
+
+      <figure class="plate">
+        <figcaption>
+          <div class="head">
+            <span class="mono-label">Fig. 09 · Life · 1970</span>
+            <h2>Conway's B3/S23 on the same cells.</h2>
+          </div>
+          <div class="note">
+            <p>Gliders launch from the corners into a central soup; oscillators stay bright while still lifes age gently to ash.</p>
+          </div>
+        </figcaption>
+        <div class="stage"><canvas data-fig="life" aria-hidden="true"></canvas><span class="mono-label tag">Fig. 09 · Life · B3/S23</span></div>
+      </figure>
+
+      <figure class="plate">
+        <figcaption>
+          <div class="head">
+            <span class="mono-label">Fig. 10 · Abyssal Bleed</span>
+            <h2>Bioluminescence meets Conway's Life.</h2>
+          </div>
+          <div class="note">
+            <p>Life unfolds across the board before a Bioluminescent Jellyfish and a Giant Pacific Octopus fade into the same water—clearing cells where they glide while their wake seeds new ones.</p>
+          </div>
+        </figcaption>
+        <div class="stage"><canvas data-fig="bleed" aria-hidden="true"></canvas><span class="mono-label tag" data-tag="bleed">Fig. 10 · Abyssal Bleed</span></div>
+      </figure>
+    </main>
+    <footer class="meta">
+      <span>MIT · zero runtime dependencies · inspired by stackedlol/ascii-sharks</span>
+      <nav><a href="./index.html">Back to Live Ocean</a></nav>
+    </footer>
+  </body>
+</html>

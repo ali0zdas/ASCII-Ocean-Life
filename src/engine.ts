@@ -30,6 +30,7 @@ export class OceanEngine {
   private raf = 0;
   private last = 0;
   private acc = 0;
+  private lastWakePaint = 0;
   private visible = true;
   private still: boolean;
   private pointer: boolean;
@@ -169,6 +170,15 @@ export class OceanEngine {
     p.x = x;
     p.y = y;
     p.active = inside && e.pointerType !== "touch";
+    // Sweep-to-paint the wake field (Fig. 07 · Field behaviour) on the live
+    // stage too: throttled like the figure's draw mode, but energy-only —
+    // a full splash on every move would keep scattering the schools.
+    if (this.frozen || !inside) return;
+    if ((e.target as HTMLElement | null)?.closest?.("[data-ui]")) return;
+    const now = performance.now();
+    if (now - this.lastWakePaint < 90) return;
+    this.lastWakePaint = now;
+    this.world.paintWake(x, y);
   };
 
   private onPointerDown = (e: PointerEvent) => {

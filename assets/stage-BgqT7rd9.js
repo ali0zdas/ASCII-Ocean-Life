@@ -1,1 +1,0 @@
-import{O as t,d as e,f as n}from"./query-Tvp5xWzZ.js";function c(a){const o=document.querySelector("canvas");new t(o,e(),{theme:a,still:n("still"),contain:n("contain"),fish:n("nofish")?0:void 0})}export{c as m};

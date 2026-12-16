@@ -3,12 +3,28 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>ascii ocean · blueprints &amp; 9-species atlas</title>
+    <meta name="color-scheme" content="light dark" />
+    <title>ascii ocean · blueprints &amp; 16-species atlas</title>
+    <script>
+      // Resolve the page theme before first paint (no flash of the wrong paper).
+      // Dark is the default; light is the alternative via ?theme=light or the
+      // header toggle (persisted), in that priority order.
+      try {
+        var q = new URLSearchParams(location.search).get("theme");
+        var saved = localStorage.getItem("ascii-ocean-blueprints-theme");
+        document.documentElement.dataset.theme =
+          q === "dark" || q === "light" ? q
+          : saved === "dark" || saved === "light" ? saved
+          : "dark";
+      } catch (e) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600&family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="./assets/blueprints-Bsr45I5M.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/query-Tvp5xWzZ.js">
-    <link rel="stylesheet" crossorigin href="./assets/blueprints-CDwu2vKF.css">
+    <script type="module" crossorigin src="./assets/blueprints-DsKeuQpx.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/query-B-cAvb8X.js">
+    <link rel="stylesheet" crossorigin href="./assets/blueprints-Dn3D7TKJ.css">
   </head>
   <body>
     <header class="meta">
@@ -18,11 +34,12 @@
         <a href="./light.html">Paper</a>
         <a href="./dark.html">Dark</a>
         <a href="./blueprints.html" aria-current="page">Blueprints</a>
+        <button type="button" class="theme-toggle" id="btn-theme" aria-pressed="true" title="Toggle dark / paper page theme">Theme: Dark</button>
       </nav>
     </header>
     <section class="intro">
       <span class="mono-label">Blueprints &amp; Marine Atlas</span>
-      <h1>From twenty points to nine ocean giants.</h1>
+      <h1>From twenty points to sixteen ocean giants.</h1>
       <p class="lede">
         Built in the spirit of <em>ascii-sharks</em>: a zero-dependency ASCII grid engine extended with 3D mobuliform wingbeats, rigid seven-keeled sea turtle carapaces, bioluminescent pulsing jellyfish domes, chromatophore cephalopods, and countershaded apex whales.
       </p>
@@ -31,11 +48,11 @@
       <figure class="plate">
         <figcaption>
           <div class="head">
-            <span class="mono-label">Fig. 01 · Species Atlas · 3×3</span>
-            <h2>Nine distinct ocean silhouettes.</h2>
+            <span class="mono-label">Fig. 01 · Species Atlas · 16</span>
+            <h2>Sixteen distinct ocean silhouettes.</h2>
           </div>
           <div class="note">
-            <p>Each species uses its own parametric anatomy, locomotion physics, and surface pattern generator. Click any frame to launch it solo on the full-screen stage.</p>
+            <p>Each species uses its own parametric anatomy, locomotion physics, and surface pattern generator. The last seven (10–16) are ported verbatim. Click any frame to launch it solo on the full-screen stage.</p>
           </div>
         </figcaption>
         <div class="stage cells">
@@ -92,6 +109,55 @@
             <span class="mono-label solo-hint">Open Solo ↗</span>
             <span class="mono-label tag">09 · Orca</span>
             <span class="mono-label subtag">O. orca</span>
+          </a>
+          <a class="cell" href="./index.html?creatures=original_whale">
+            <canvas data-fig="species-whale" aria-hidden="true"></canvas>
+            <span class="mono-label via">via stackedlol/ascii-sharks</span>
+            <span class="mono-label solo-hint">Open Solo ↗</span>
+            <span class="mono-label tag">10 · Whale Shark (Original)</span>
+            <span class="mono-label subtag">R. typus</span>
+          </a>
+          <a class="cell" href="./index.html?creatures=greathammer">
+            <canvas data-fig="species-greathammer" aria-hidden="true"></canvas>
+            <span class="mono-label via">via stackedlol/ascii-sharks</span>
+            <span class="mono-label solo-hint">Open Solo ↗</span>
+            <span class="mono-label tag">11 · Great Hammerhead</span>
+            <span class="mono-label subtag">S. mokarran</span>
+          </a>
+          <a class="cell" href="./index.html?creatures=hammerhead">
+            <canvas data-fig="species-hammerhead" aria-hidden="true"></canvas>
+            <span class="mono-label via">via stackedlol/ascii-sharks</span>
+            <span class="mono-label solo-hint">Open Solo ↗</span>
+            <span class="mono-label tag">12 · Hammerhead</span>
+            <span class="mono-label subtag">Sphyrna sp.</span>
+          </a>
+          <a class="cell" href="./index.html?creatures=tiger">
+            <canvas data-fig="species-tiger" aria-hidden="true"></canvas>
+            <span class="mono-label via">via stackedlol/ascii-sharks</span>
+            <span class="mono-label solo-hint">Open Solo ↗</span>
+            <span class="mono-label tag">13 · Tiger Shark</span>
+            <span class="mono-label subtag">G. cuvier</span>
+          </a>
+          <a class="cell" href="./index.html?creatures=classic">
+            <canvas data-fig="species-classic" aria-hidden="true"></canvas>
+            <span class="mono-label via">via stackedlol/ascii-sharks</span>
+            <span class="mono-label solo-hint">Open Solo ↗</span>
+            <span class="mono-label tag">14 · Classic Shark</span>
+            <span class="mono-label subtag">Archetype</span>
+          </a>
+          <a class="cell" href="./index.html?creatures=mako">
+            <canvas data-fig="species-mako" aria-hidden="true"></canvas>
+            <span class="mono-label via">via stackedlol/ascii-sharks</span>
+            <span class="mono-label solo-hint">Open Solo ↗</span>
+            <span class="mono-label tag">15 · Shortfin Mako</span>
+            <span class="mono-label subtag">I. oxyrinchus</span>
+          </a>
+          <a class="cell" href="./index.html?creatures=zebra">
+            <canvas data-fig="species-zebra" aria-hidden="true"></canvas>
+            <span class="mono-label via">via stackedlol/ascii-sharks</span>
+            <span class="mono-label solo-hint">Open Solo ↗</span>
+            <span class="mono-label tag">16 · Zebra Shark</span>
+            <span class="mono-label subtag">S. tigrinum</span>
           </a>
         </div>
       </figure>

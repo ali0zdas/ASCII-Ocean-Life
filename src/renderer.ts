@@ -30,6 +30,7 @@ import {
 } from "./creatures";
 import type { Life } from "./life";
 import { clamp, hash3 } from "./math";
+import { isUpstreamSharkKind } from "./sharks";
 import { SPINE_NODES, type Creature, type World } from "./world";
 
 const ALPHA_LEVELS = 6;
@@ -602,9 +603,17 @@ export class AsciiRenderer {
         let off = 0;
         switch (meta.locomotion) {
           case "shark": {
-            // Whale shark: rock-steady flat head, slow majestic caudal sweep!
-            const amp = L * 0.044 * (0.04 + 0.96 * Math.pow(s, 1.9)) * swim;
-            off = amp * Math.sin(cr.phase * 0.85 - s * 4.8);
+            if (isUpstreamSharkKind(cr.kind)) {
+              // Upstream stackedlol/ascii-sharks travelling body wave, verbatim:
+              // growing toward the tail, swim from speed/60 clamped 0.4..1.4.
+              const upstreamSwim = clamp(cr.speed / 60, 0.4, 1.4);
+              const amp = L * 0.05 * (0.1 + 0.9 * Math.pow(s, 1.8)) * upstreamSwim;
+              off = amp * Math.sin(cr.phase - s * 5.2);
+            } else {
+              // Whale shark: rock-steady flat head, slow majestic caudal sweep!
+              const amp = L * 0.044 * (0.04 + 0.96 * Math.pow(s, 1.9)) * swim;
+              off = amp * Math.sin(cr.phase * 0.85 - s * 4.8);
+            }
             break;
           }
           case "ray": {
@@ -768,6 +777,7 @@ export class AsciiRenderer {
       const shade = cellShade[i];
       const dim = 0.72 + 0.28 * cellDepth[i];
       const kind = CREATURE_KINDS[cellKind[i]] as CreatureKind;
+      const upstream = isUpstreamSharkKind(kind);
       const [tr, tg, tb] = CREATURE_META[kind].tint;
 
       const tick = Math.floor(t * 2.4 + (key % 997) / 97);
@@ -775,7 +785,7 @@ export class AsciiRenderer {
 
       if (flag === FLAG_EDGE) {
         const set = shade >= 0.5 ? EDGE_HEAVY : EDGE_LIGHT;
-        const g = (72 + shade * 82) * dim;
+        const g = (upstream ? 70 + shade * 80 : 72 + shade * 82) * dim;
         ctx.fillStyle =
           stage === "full" && palette.accents.length && roll < 0.07
             ? palette.accents[key % palette.accents.length]
@@ -817,14 +827,22 @@ export class AsciiRenderer {
         level = 12;
         glyph = "o";
       } else if (flag === FLAG_MARK) {
-        level = 18 + shade * 22;
-        glyph = MARK_GLYPHS[(key >>> 8) % MARK_GLYPHS.length];
+        // Upstream: level 24 + shade*22, glyphs "#%@".
+        level = upstream ? 24 + shade * 22 : 18 + shade * 22;
+        glyph = upstream
+          ? "#%@"[(key >>> 8) % 3]
+          : MARK_GLYPHS[(key >>> 8) % MARK_GLYPHS.length];
       } else if (flag === FLAG_BAR) {
         // Whale shark pale transverse checkerboard stripe: delicate lifted silver-slate line.
         level = 68 + shade * 48;
         glyph = BAR_GLYPHS[(key >>> 8) % BAR_GLYPHS.length];
       } else if (flag === FLAG_SPOT || flag === FLAG_FLECK) {
-        if (kind === "whale_shark") {
+        if (upstream) {
+          // Upstream levels/glyphs: 40 + shade*130, spots "oo°", flecks "·°·".
+          level = 40 + shade * 130;
+          glyph =
+            flag === FLAG_SPOT ? "oo°"[(key >>> 8) % 3] : "·°·"[(key >>> 8) % 3];
+        } else if (kind === "whale_shark") {
           // Luminous cream-white constellation spot over deep dark slate-navy hide!
           level = flag === FLAG_SPOT ? 54 + shade * 68 : 38 + shade * 62;
           glyph =
@@ -837,14 +855,19 @@ export class AsciiRenderer {
             customBlock = `rgb(${Math.min(255, Math.round(h * 0.78))},${Math.min(255, Math.round(h * 0.92))},${Math.min(255, Math.round(h * 1.14))})`;
           }
         } else {
-          level = kind === "eagle_ray" ? 36 + shade * 92 : 42 + shade * 116;
+          level = kind === "eagle_ray" ? 64 + shade * 105 : 42 + shade * 116;
           glyph =
             flag === FLAG_SPOT
               ? SPOT_GLYPHS[(key >>> 8) % SPOT_GLYPHS.length]
               : FLECK_GLYPHS[(key >>> 8) % FLECK_GLYPHS.length];
+          if (kind === "eagle_ray" && !palette.isLight && flag === FLAG_SPOT && stage !== "silhouette") {
+            // Pale halo block so each white ocellus gleams over the deep navy disc.
+            const h = Math.round((92 + shade * 58) * dim);
+            customBlock = `rgb(${Math.min(255, Math.round(h * 0.82))},${Math.min(255, Math.round(h * 0.91))},${Math.min(255, Math.round(h * 1.1))})`;
+          }
         }
       } else if (flag === FLAG_MOUTH) {
-        level = 74;
+        level = upstream ? 72 : 74;
         glyph = "=";
       } else if (flag === FLAG_BLAZE) {
         // Stark gleaming ivory-white blazes (Manta shoulder chevrons, Orca eye patches)!
@@ -872,10 +895,10 @@ export class AsciiRenderer {
         level = 82 + shade * 145;
         glyph = CHROME_GLYPHS[(key >>> 8) % CHROME_GLYPHS.length];
       } else if (flag === FLAG_FIN) {
-        level = kind === "whale_shark" ? 26 + shade * 88 : 36 + shade * 124;
+        level = upstream ? 40 + shade * 120 : kind === "whale_shark" ? 26 + shade * 88 : 36 + shade * 124;
         glyph = FIN_GLYPHS[(key >>> 8) % FIN_GLYPHS.length];
       } else {
-        level = kind === "whale_shark" ? 24 + shade * 116 : 42 + shade * 162;
+        level = upstream ? 46 + shade * 160 : kind === "whale_shark" ? 24 + shade * 116 : 42 + shade * 162;
         const jitter = ((key >>> 4) % 3) - 1;
         glyph = SKIN_RAMP[clamp(Math.floor((1 - shade) * 8.99) + jitter, 0, SKIN_RAMP.length - 1)];
       }
@@ -892,7 +915,7 @@ export class AsciiRenderer {
 
       let color: string;
       if (flag === FLAG_EYE) color = palette.eye;
-      else if (flag === FLAG_MARK) color = palette.tone(68, tr, tg, tb);
+      else if (flag === FLAG_MARK) color = palette.tone(upstream ? 70 : 68, tr, tg, tb);
       else if (flag === FLAG_BAR) color = palette.isLight ? "#f7f6f3" : "#b8cde8";
       else if (flag === FLAG_SPOT) color = kind === "whale_shark" && !palette.isLight ? "#fffdf5" : palette.spot;
       else if (flag === FLAG_FLECK) color = kind === "whale_shark" && !palette.isLight ? "#dce8fb" : palette.spot;
@@ -905,10 +928,13 @@ export class AsciiRenderer {
         color = palette.chromeGlyphs[(key + Math.floor(t * 1.8)) % palette.chromeGlyphs.length];
       } else if (
         palette.accents.length &&
-        roll < (kind === "whale_shark" ? 0.015 : kind === "orca" || kind === "octopus" ? 0.02 : 0.055)
+        roll < (upstream ? 0.09 : kind === "whale_shark" ? 0.015 : kind === "orca" || kind === "octopus" ? 0.02 : 0.055)
       ) {
-        color = kind === "orca" || kind === "whale_shark" ? "#6fd8ff" : palette.accents[key % palette.accents.length];
-      } else if (roll < (kind === "whale_shark" ? 0.04 : 0.105)) {
+        color =
+          kind === "orca" || kind === "whale_shark"
+            ? "#6fd8ff"
+            : palette.accents[key % palette.accents.length];
+      } else if (roll < (upstream ? 0.13 : kind === "whale_shark" ? 0.04 : 0.105)) {
         color = palette.fleck;
       } else {
         color = shade > 0.55 ? palette.glyphLit : palette.glyphShadow;

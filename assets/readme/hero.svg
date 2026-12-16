@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330" role="img" aria-labelledby="title desc">
-  <title id="title">ASCII Ocean Life — nine marine giants drawn in pure text</title>
-  <desc id="desc">ASCII Ocean Life: nine marine giants including a whale shark, manta rays, a leatherback turtle and an orca, rendered live as ASCII glyphs on an HTML canvas with zero runtime dependencies. The still frames below the title show the actual stage.</desc>
+  <title id="title">ASCII Ocean Life — sixteen marine giants drawn in pure text</title>
+  <desc id="desc">ASCII Ocean Life: sixteen marine giants including whale sharks, hammerheads, manta rays, a leatherback turtle and an orca, rendered live as ASCII glyphs on an HTML canvas with zero runtime dependencies. The still frames below the title show the actual stage.</desc>
   <defs>
     <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#07111c"/>
@@ -16,7 +16,7 @@
   </g>
 
   <g id="title-block">
-    <text x="62" y="122" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="54" font-weight="700" fill="#eef5fb">Nine marine giants,</text>
+    <text x="62" y="122" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="54" font-weight="700" fill="#eef5fb">16 marine giants,</text>
     <text x="62" y="180" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="54" font-weight="700" fill="#eef5fb">drawn in <tspan fill="#67e8f9">pure text</tspan>.</text>
     <text x="64" y="220" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#a9bccd">Whale sharks, manta rays, a leatherback and an orca — rendered live as</text>
     <text x="64" y="246" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#a9bccd">ASCII glyphs on an HTML canvas, with schooling fish and a wake field.</text>

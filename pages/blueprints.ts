@@ -4,6 +4,37 @@ import { flag } from "./query";
 
 const still = flag("still") || matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// ── Page theme (editorial chrome only; the ASCII plates stay on the obsidian
+// stage in both themes). Dark is the default; light is the alternative.
+// Initial value is set pre-paint by the inline script in blueprints.html:
+// ?theme= > saved toggle > dark. ──
+const THEME_KEY = "ascii-ocean-blueprints-theme";
+type PageTheme = "light" | "dark";
+
+const themeBtn = document.querySelector<HTMLButtonElement>("#btn-theme");
+const schemeMeta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+
+function applyPageTheme(theme: PageTheme, save = false) {
+  document.documentElement.dataset.theme = theme;
+  if (schemeMeta) schemeMeta.content = theme;
+  if (themeBtn) {
+    themeBtn.textContent = `Theme: ${theme === "dark" ? "Dark" : "Paper"}`;
+    themeBtn.setAttribute("aria-pressed", String(theme === "dark"));
+  }
+  if (save) {
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+    } catch {
+      // Non-fatal: the toggle still applies for this visit.
+    }
+  }
+}
+
+applyPageTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+themeBtn?.addEventListener("click", () => {
+  applyPageTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true);
+});
+
 const seed = (life: Life) => {
   const { cols, rows } = life;
   life.put(GLIDER, 2, 2);
@@ -26,6 +57,14 @@ const ATLAS_SIZE: Record<CreatureKind, number> = {
   jellyfish: 1.24,
   octopus: 1.22,
   orca: 1.28,
+  // Upstream atlas size (ascii-sharks pages/blueprints.ts): 1.25 for every kind.
+  whale: 1.25,
+  greathammer: 1.25,
+  hammerhead: 1.25,
+  tiger: 1.25,
+  classic: 1.25,
+  mako: 1.25,
+  zebra: 1.25,
 };
 
 const whaleStudy = (extra: Partial<Figure> = {}): Figure => ({

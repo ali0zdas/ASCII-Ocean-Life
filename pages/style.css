@@ -1,4 +1,5 @@
-/* Paper for the editorial copy, obsidian stage for every living ASCII plate. */
+/* Paper (or obsidian ink, in dark mode) for the editorial copy, obsidian stage
+   for every living ASCII plate. The plates stay black in both page themes. */
 :root {
   --paper: #f7f6f3;
   --paper-deep: #edebe6;
@@ -19,6 +20,31 @@
   color-scheme: light;
 }
 
+/* Dark page theme (the default): warm near-black paper, bone ink. Set
+   pre-paint by the inline script in blueprints.html (?theme= > saved toggle). */
+:root[data-theme="dark"] {
+  --paper: #0e0e10;
+  --paper-deep: #161618;
+  --ink: #ebe6db;
+  --ink-soft: rgba(235, 230, 219, 0.68);
+  --ink-faint: rgba(235, 230, 219, 0.38);
+  --hairline: rgba(235, 230, 219, 0.1);
+  --hairline-strong: rgba(235, 230, 219, 0.16);
+  color-scheme: dark;
+}
+
+/* No-JS fallback: dark is the default page theme even without the inline script. */
+:root:not([data-theme]) {
+  --paper: #0e0e10;
+  --paper-deep: #161618;
+  --ink: #ebe6db;
+  --ink-soft: rgba(235, 230, 219, 0.68);
+  --ink-faint: rgba(235, 230, 219, 0.38);
+  --hairline: rgba(235, 230, 219, 0.1);
+  --hairline-strong: rgba(235, 230, 219, 0.16);
+  color-scheme: dark;
+}
+
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body {
@@ -27,7 +53,10 @@ body {
   font: 300 1rem/1.5 var(--sans);
   -webkit-font-smoothing: antialiased;
   min-height: 100%;
+  transition: background-color 180ms var(--ease), color 180ms var(--ease);
 }
+
+::selection { background: var(--ink); color: var(--paper); }
 h1, h2, p { margin: 0; }
 h1, h2 { text-wrap: balance; }
 p { text-wrap: pretty; }
@@ -51,6 +80,14 @@ body::after { right: var(--gutter); }
   text-transform: uppercase;
   color: var(--ink-soft);
 }
+/* Minimal provenance credit pinned to the top-left of upstream-roster cells. */
+.cell .via {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  color: rgba(236, 241, 255, 0.38);
+  pointer-events: none;
+}
 
 .meta {
   display: flex;
@@ -64,8 +101,23 @@ body::after { right: var(--gutter); }
   text-transform: uppercase;
   color: var(--ink-soft);
 }
-.meta nav { display: flex; gap: 20px; flex-wrap: wrap; justify-content: flex-end; }
+.meta nav { display: flex; gap: 20px; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; }
 .meta nav a[aria-current="page"] { font-style: italic; color: var(--ink); }
+
+/* Header theme toggle: inherits the meta bar's mono/uppercase voice. */
+.theme-toggle {
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: uppercase;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  transition: color 150ms var(--ease);
+}
+.theme-toggle:hover { color: var(--ink-soft); }
+.meta a:focus-visible, .theme-toggle:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
 footer.meta { border-top: 1px solid var(--hairline); border-bottom: 0; }
 
 .intro {

@@ -40,12 +40,26 @@ const PRESETS: Record<string, { specs: CreatureSpec[]; blurb: string }> = {
     ],
     blurb: "Surprise trio: Bioluminescent Pelagic Jellyfish, Giant Pacific Octopus & Orca.",
   },
+  sharks: {
+    // Upstream ALL_SHARKS cast from stackedlol/ascii-sharks, verbatim sizes.
+    specs: [
+      { kind: "whale", size: 1.3 },
+      { kind: "greathammer", size: 1.1 },
+      { kind: "hammerhead", size: 1 },
+      { kind: "tiger", size: 0.95 },
+      { kind: "classic", size: 0.85 },
+      { kind: "mako", size: 0.8 },
+      { kind: "zebra", size: 0.7 },
+    ],
+    blurb:
+      "The original stackedlol/ascii-sharks roster, ported verbatim: whale shark, great hammerhead, hammerhead, tiger, classic, mako and zebra.",
+  },
   all: {
     specs: CREATURE_KINDS.map((kind, i) => ({
       kind,
       size: Math.max(0.74, CREATURE_META[kind].defaultSize * (0.86 - i * 0.015)),
     })),
-    blurb: "All nine marine species sharing the same ASCII ocean.",
+    blurb: "All sixteen marine species sharing the same ASCII ocean.",
   },
 };
 

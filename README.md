@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="./assets/readme/hero.svg" width="100%" alt="ASCII Ocean Life — nine marine giants drawn in pure text: whale sharks, manta rays, a leatherback and an orca rendered live as ASCII glyphs on an HTML canvas, with zero runtime dependencies.">
+  <img src="./assets/readme/hero.svg" width="100%" alt="ASCII Ocean Life — sixteen marine giants drawn in pure text: whale sharks, manta rays, hammerheads, makos, a leatherback and an orca rendered live as ASCII glyphs on an HTML canvas, with zero runtime dependencies.">
 </p>
 
 <p align="center">
   <a href="https://www.typescriptlang.org"><img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript"></a>
   <a href="https://vite.dev"><img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite"></a>
-  <a href="src/creatures.ts"><img src="https://img.shields.io/badge/Marine%20Species-9-0e7490?style=for-the-badge" alt="9 marine species"></a>
+  <a href="src/creatures.ts"><img src="https://img.shields.io/badge/Marine%20Species-16-0e7490?style=for-the-badge" alt="16 marine species"></a>
   <img src="https://img.shields.io/badge/Runtime%20Deps-0-16a34a?style=for-the-badge" alt="0 runtime dependencies">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" alt="MIT License"></a>
 </p>
@@ -28,14 +28,17 @@
 
 <p align="center"><sub>Actual still frames from the stage — whale shark (left) and giant oceanic manta (right), frozen with <code>?still=1</code>. In the browser they swim, turn and beat their fins.</sub></p>
 
-Nine marine giants swim through a living ASCII ocean. Every creature is drawn cell by cell
+Eighteen marine giants swim through a living ASCII ocean. Every creature is drawn cell by cell
 from a density ramp of text glyphs — shade becomes `: ; t % S X 8 # @` — so bodies are
 sculpted by light, edges are anti-aliased punctuation, and markings such as the whale
 shark's checkerboard bars and constellation spots ride the hide as the animal moves.
 Schooling fish, a diffusing wake field and even Conway's Game of Life share the same grid.
 
 > Inspired by [`stackedlol/ascii-sharks`](https://github.com/stackedlol/ascii-sharks),
-> extended into a nine-species ocean with parametric anatomy and spine-driven locomotion.
+> extended into a sixteen-species ocean with parametric anatomy and spine-driven
+> locomotion — including the upstream seven-shark roster (`classic`, `hammerhead`,
+> `greathammer`, `tiger`, `zebra`, `mako`, `whale`) ported
+> verbatim in [`src/sharks.ts`](src/sharks.ts).
 
 ## Quick start
 
@@ -48,17 +51,17 @@ npm run dev
 
 Open the printed local URL, then:
 
-- **Click the water** — splash the wake field
+- **Click or sweep the water** — splash, and paint the wake field by moving the pointer
 - **`H`** — Zen mode: hide / show all controls
-- **Scene chips** — Pelagic Giants · Whale Shark Solo · Ray Fever (4) · Leatherback Solo · Abyssal WOW · All 9
-- **Species chips** — toggle any of the nine; **`Shift + Click`** to view one solo
+- **Scene chips** — Pelagic Giants · Whale Shark Solo · Ray Fever (4) · Leatherback Solo · Abyssal WOW · Shark Pack (7 upstream) · All 16
+- **Species chips** — toggle any of the sixteen; **`Shift + Click`** to view one solo
 - **Stage / Theme / Fish** — cycle render stage (`Full`, `Shaded`, `Silhouette`, `Spine`), flip dark ↔ paper, show or hide the schools
 
 ## Highlights
 
 | | |
 |---|---|
-| 🐋 **9 species, 7 locomotion modes** | Travelling S-wave sharks, 3D mobuliform wingbeats, rajiform skirt ripples, avian rowing, pulsing domes, jet-propelled mantles and vertical fluke beats |
+| 🐋 **16 species, 7 locomotion modes** | Travelling S-wave sharks (incl. the verbatim upstream seven), 3D mobuliform wingbeats, rajiform skirt ripples, avian rowing, pulsing domes, jet-propelled mantles and vertical fluke beats |
 | 🎨 **4 render stages, 2 themes** | `Full` · `Shaded` · `Silhouette` · `Spine` on an obsidian stage or graphite-on-paper |
 | 🐟 **5 schooling species** | Reynolds boids in Couzin zones — sardines mill into bait balls, alarm waves ripple through anchovies |
 | 🌀 **Wake field** | Wingtip vortices diffuse through a neighbour-averaging field the creatures themselves seed |
@@ -78,6 +81,13 @@ Open the printed local URL, then:
 | 07 | **Pelagic Bioluminescent Jelly** | *Chrysaora fuscescens* | `jellyfish` | Glowing horseshoe gonads, trailing tentacles | Pulsing dome |
 | 08 | **Giant Pacific Octopus** | *Enteroctopus dofleini* | `octopus` | Living chromatophore waves, 8 curling arms | Jet propulsion |
 | 09 | **Orca** | *Orcinus orca* | `orca` | White eye patches, silver saddle, notched flukes | Cetacean fluke beat |
+| 10 | **Whale Shark (Original)** | *Rhincodon typus* | `whale` | Upstream: flat-cut mouth, back ridges, pale lattice spots, crescent tail lobes | Shark S-wave |
+| 11 | **Great Hammerhead** | *Sphyrna mokarran* | `greathammer` | Broad straight cephalofoil with centre notch, towering sickle dorsal | Shark S-wave |
+| 12 | **Hammerhead** | *Sphyrna sp.* | `hammerhead` | Swept-back cephalofoil, eyes on the foil tips, long upper tail lobe | Shark S-wave |
+| 13 | **Tiger Shark** | *Galeocerdo cuvier* | `tiger` | Blunt square snout, dark wavy bars over the back half | Shark S-wave |
+| | 14 | | **Classic Shark** | *Generic archetype* | `classic` | The upstream archetype: falcate pectorals, forked caudal fin, five gill slits | Shark S-wave |
+| | 15 | | **Shortfin Mako** | *Isurus oxyrinchus* | `mako` | Long conical snout, torpedo body, tall crescent tail, metallic indigo back | Shark S-wave |
+| | 16 | | **Zebra Shark** | *Stegostoma tigrinum* | `zebra` | Leopard spots on sandy skin, pale back ridges, long ribbon tail fin | Shark S-wave |
 
 ## How it works
 
@@ -95,7 +105,7 @@ Open the printed local URL, then:
 | Route | View |
 |---|---|
 | `/` | Full-screen interactive ocean — presets, species toggles, theme and stage switches, Zen mode |
-| `/blueprints` | Editorial 10-plate showcase and clickable 3×3 Species Atlas |
+| `/blueprints` | Editorial 10-plate showcase and clickable 16-cell Species Atlas; page chrome is dark by default (header toggle or `?theme=light` for paper, choice persisted; plates stay obsidian) |
 | `/dark` | Pure full-screen obsidian stage |
 | `/light` | Pure full-screen graphite-on-paper stage |
 
@@ -106,10 +116,10 @@ publish `dist/` to the `gh-pages` branch.
 
 | Parameter | Example | Effect |
 |---|---|---|
-| `?creatures=` | `?creatures=whale_shark,manta_ray` | Spawn only the listed species (aliases: `whale`, `manta`, `eagle`, `turtle`, `jelly`, `killer_whale`, …) |
+| `?creatures=` | `?creatures=whale_shark,manta_ray` | Spawn only the listed species (aliases: `whale`, `manta`, `eagle`, `turtle`, `jelly`, `killer_whale`, `classic`, `hammerhead`, `greathammer`, `tiger`, `zebra`, `mako`, …; `original_whale` = upstream `whale`) |
 | `?sharks=` | `?sharks=orca` | Legacy alias of `?creatures=` |
-| `?all` | `?all` | All nine species at once |
-| `?theme=` | `?theme=light` | Start in paper theme |
+| `?all` | `?all` | All sixteen species at once |
+| `?theme=` | `?theme=light` | Start in paper theme (on `/blueprints` dark is the default and `?theme=light` opts into paper; the header toggle persists either way) |
 | `?still=1` | `?still=1` | Freeze the simulation (also used for the still frames above) |
 | `?fish=0` | `?fish=0` | Hide the schooling fish |
 | `?zen=1` | `?zen=1` | Start with the UI hidden (press `H` to toggle) |
@@ -159,7 +169,8 @@ Conway's Life pattern via `life` / `src/life.ts`.
 └── src/
     ├── index.ts          # Public API
     ├── math.ts           # Vectors, curves & noise helpers
-    ├── creatures.ts      # 9 species: anatomy, markings, kinematics
+    ├── creatures.ts      # 16 species: anatomy, markings, kinematics
+    ├── sharks.ts         # Upstream ascii-sharks roster, ported verbatim
     ├── world.ts          # Spine following & simulation world
     ├── renderer.ts       # ASCII canvas renderer (stages & themes)
     ├── engine.ts         # OceanEngine — the running simulation

@@ -22,6 +22,18 @@ const ALIASES: Record<string, CreatureKind> = {
   octopus: "octopus",
   orca: "orca",
   killer_whale: "orca",
+  // Upstream stackedlol/ascii-sharks roster (ids verbatim in src/sharks.ts).
+  // Note: "whale" above stays whale_shark for backward compatibility; the
+  // upstream whale-shark drawing is reachable as "original_whale".
+  classic: "classic",
+  hammerhead: "hammerhead",
+  greathammer: "greathammer",
+  great_hammerhead: "greathammer",
+  tiger: "tiger",
+  zebra: "zebra",
+  mako: "mako",
+  original_whale: "whale",
+  upstream_whale: "whale",
 };
 
 const params = () => new URLSearchParams(location.search);

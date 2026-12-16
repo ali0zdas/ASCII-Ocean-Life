@@ -1,10 +1,11 @@
 /**
  * Artificial-life ocean simulation: schooling fish (Reynolds boids in Couzin zones)
- * and nine distinct marine megafauna with species-true steering, pulsing jet
+ * and sixteen distinct marine megafauna with species-true steering, pulsing jet
  * propulsion, filter-feeding, and predator-prey dynamics.
  */
 import { CREATURE_META, type CreatureKind } from "./creatures";
 import { angleDiff, clamp, current, rand, randInt, TAU } from "./math";
+import { isUpstreamSharkKind } from "./sharks";
 import { pickSpecies, SPECIES } from "./species";
 
 export const SPINE_NODES = 20;
@@ -177,17 +178,20 @@ export class World {
           )
         : minSide * rand(0.24, 0.38);
 
-      const a = count === 1 ? rand(-0.4, 0.4) : (i / count) * TAU + rand(-0.35, 0.35);
+      // Solo originals centre-seed; solo upstream sharks keep the upstream
+      // orbit seed (on the patrol ellipse, heading tangent) from ascii-sharks.
+      const centredSolo = count === 1 && !isUpstreamSharkKind(kind);
+      const a = centredSolo ? rand(-0.4, 0.4) : (i / count) * TAU + rand(-0.35, 0.35);
       const orbitDir: 1 | -1 = i % 2 === 0 ? 1 : -1;
       const x =
-        count === 1
+        centredSolo
           ? W * 0.56
           : W / 2 + Math.cos(a) * orbitRadius * (W / minSide) * 0.85;
       const y =
-        count === 1
+        centredSolo
           ? H * 0.5
           : H / 2 + Math.sin(a) * orbitRadius;
-      const heading = count === 1 ? rand(-0.45, 0.45) : a + (orbitDir * Math.PI) / 2;
+      const heading = centredSolo ? rand(-0.45, 0.45) : a + (orbitDir * Math.PI) / 2;
 
       const nodes = new Float32Array(SPINE_NODES * 2);
       const seg = length / (SPINE_NODES - 1);
@@ -249,6 +253,15 @@ export class World {
       }
     }
     this.bucketNext = new Int32Array(this.fish.length);
+  }
+
+  /**
+   * Paint the wake (energy) field at a point without scattering fish —
+   * the pointer-trail twin of splash(), used for sweep-to-paint trails.
+   * The renderer stamps the same energy blob it stamps for a splash event.
+   */
+  paintWake(x: number, y: number) {
+    this.events.push({ kind: "splash", x, y });
   }
 
   splash(x: number, y: number) {
@@ -631,7 +644,12 @@ export class World {
       }
 
       cr.speed += (targetSpeed - cr.speed) * Math.min(1, dt * 1.6);
-      const phaseRate = meta.locomotion === "jellyfish" ? 1.65 : 1.9 + cr.speed / 26;
+      // Upstream sharks keep their world.ts tail-beat rate verbatim.
+      const phaseRate = isUpstreamSharkKind(cr.kind)
+        ? 2 + cr.speed / 24
+        : meta.locomotion === "jellyfish"
+          ? 1.65
+          : 1.9 + cr.speed / 26;
       cr.phase += dt * phaseRate;
 
       nodes[0] += Math.cos(cr.heading) * cr.speed * dt;

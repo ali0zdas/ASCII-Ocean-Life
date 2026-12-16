@@ -1,12 +1,15 @@
 /**
  * Anatomical silhouettes, surface markings, and species-specific kinematics for
- * nine iconic marine creatures, designed for top-down ASCII cell rasterisation.
+ * sixteen iconic marine creatures, designed for top-down ASCII cell rasterisation.
+ * The nine originals are joined by the seven upstream sharks from
+ * stackedlol/ascii-sharks, ported verbatim in src/sharks.ts.
  *
  * Every creature is sampled in spine-local coordinates (s along the spine 0..1,
  * v signed perpendicular distance, plus head-axis extension for forward features
  * like manta cephalic lobes, eagle-ray snouts, and pulsing jellyfish domes).
  */
 import { clamp, hash3, sampleCurve, smoothstep } from "./math";
+import { isUpstreamSharkKind, sampleUpstreamShark } from "./sharks";
 
 export type CreatureKind =
   | "whale_shark"
@@ -17,7 +20,16 @@ export type CreatureKind =
   | "leatherback"
   | "jellyfish"
   | "octopus"
-  | "orca";
+  | "orca"
+  // Upstream stackedlol/ascii-sharks roster (src/sharks.ts), ids verbatim.
+  // "whale" is the upstream whale-shark drawing; "whale_shark" above is the extended one.
+  | "whale"
+  | "greathammer"
+  | "hammerhead"
+  | "tiger"
+  | "classic"
+  | "mako"
+  | "zebra";
 
 export const CREATURE_KINDS: CreatureKind[] = [
   "whale_shark",
@@ -29,6 +41,13 @@ export const CREATURE_KINDS: CreatureKind[] = [
   "jellyfish",
   "octopus",
   "orca",
+  "whale",
+  "greathammer",
+  "hammerhead",
+  "tiger",
+  "classic",
+  "mako",
+  "zebra",
 ];
 
 // Cell material flags shared with AsciiRenderer.
@@ -124,16 +143,18 @@ export const CREATURE_META: Record<CreatureKind, CreatureMeta> = {
     name: "Spotted Eagle Ray",
     latin: "Aetobatus narinari",
     category: "ray",
-    blurb: "Pointed duck-bill snout, razor-sleek chevron wings blanketed in starry white ocelli, and a long streaming whip tail.",
+    blurb: "Short blunt duck-bill snout, prominent spiracles behind lateral eyes, falcate chevron wings blanketed in starry white ocelli, and a long whip tail armed with a basal sting spine.",
     locomotion: "ray",
-    reach: 0.60,
-    frontReach: 0.08,
+    // Reach covers the banked wingtip (span 0.55 × breath 1.0 × bank 1.25 ≈ 0.69),
+    // so a hard bank never clips a tip outside the raster bounding box.
+    reach: 0.70,
+    frontReach: 0.06,
     defaultSize: 0.95,
     speedScale: 1.06,
     agilityScale: 1.0,
     maxBend: 0.15,
     huntStyle: "graze",
-    tint: [0.64, 0.78, 1.18],
+    tint: [0.60, 0.74, 1.10],
   },
   ribbontail_ray: {
     kind: "ribbontail_ray",
@@ -233,6 +254,121 @@ export const CREATURE_META: Record<CreatureKind, CreatureMeta> = {
     maxBend: 0.12,
     huntStyle: "predator",
     tint: [0.76, 0.82, 0.96],
+  },
+  // ── Upstream sharks (stackedlol/ascii-sharks, ported verbatim in src/sharks.ts) ──
+  // Metadata mirrors upstream world.ts behaviour for every shark: uniform cruise,
+  // predator hunting, and the 0.16 rad per-joint bend limit.
+  whale: {
+    kind: "whale",
+    name: "Whale Shark (Original)",
+    latin: "Rhincodon typus",
+    category: "shark",
+    blurb: "Upstream original: a broad flat wedge cut straight across at the mouth, ridges down the back, pale lattice spots, long swept pectorals and a crescent tail.",
+    locomotion: "shark",
+    reach: 0.3,
+    frontReach: 0,
+    defaultSize: 1.3,
+    speedScale: 1,
+    agilityScale: 1,
+    maxBend: 0.16,
+    huntStyle: "predator",
+    tint: [0.8, 0.92, 1.12],
+  },
+  greathammer: {
+    kind: "greathammer",
+    name: "Great Hammerhead",
+    latin: "Sphyrna mokarran",
+    category: "shark",
+    blurb: "Broader, nearly straight-edged cephalofoil with a centre notch, towering sickle first dorsal, and cooler slate skin.",
+    locomotion: "shark",
+    reach: 0.24,
+    frontReach: 0,
+    defaultSize: 1.1,
+    speedScale: 1,
+    agilityScale: 1,
+    maxBend: 0.16,
+    huntStyle: "predator",
+    tint: [0.86, 0.93, 1.02],
+  },
+  hammerhead: {
+    kind: "hammerhead",
+    name: "Hammerhead",
+    latin: "Sphyrna sp.",
+    category: "shark",
+    blurb: "Slim neck under a wide, swept-back cephalofoil, tall first dorsal, long upper tail lobe, and blue-grey skin.",
+    locomotion: "shark",
+    reach: 0.22,
+    frontReach: 0,
+    defaultSize: 1,
+    speedScale: 1,
+    agilityScale: 1,
+    maxBend: 0.16,
+    huntStyle: "predator",
+    tint: [0.8, 0.9, 1.16],
+  },
+  tiger: {
+    kind: "tiger",
+    name: "Tiger Shark",
+    latin: "Galeocerdo cuvier",
+    category: "shark",
+    blurb: "Blunt, square snout on a heavy body with dark wavy bars over the back half. Warm grey-brown.",
+    locomotion: "shark",
+    reach: 0.25,
+    frontReach: 0,
+    defaultSize: 0.95,
+    speedScale: 1,
+    agilityScale: 1,
+    maxBend: 0.16,
+    huntStyle: "predator",
+    tint: [1.02, 0.95, 0.84],
+  },
+  classic: {
+    kind: "classic",
+    name: "Classic Shark",
+    latin: "Generic archetype",
+    category: "shark",
+    blurb: "The upstream archetype: classic top-down half-width, falcate pectorals, forked caudal fin, and cool blue-grey skin.",
+    locomotion: "shark",
+    reach: 0.26,
+    frontReach: 0,
+    defaultSize: 0.85,
+    speedScale: 1,
+    agilityScale: 1,
+    maxBend: 0.16,
+    huntStyle: "predator",
+    tint: [0.92, 0.97, 1.05],
+  },
+  mako: {
+    kind: "mako",
+    name: "Shortfin Mako",
+    latin: "Isurus oxyrinchus",
+    category: "shark",
+    blurb: "Long conical snout, torpedo body narrowing hard to the tail stalk, and a tall crescent tail. Metallic indigo back.",
+    locomotion: "shark",
+    reach: 0.21,
+    frontReach: 0,
+    defaultSize: 0.8,
+    speedScale: 1,
+    agilityScale: 1,
+    maxBend: 0.16,
+    huntStyle: "predator",
+    tint: [0.78, 0.9, 1.2],
+  },
+  zebra: {
+    kind: "zebra",
+    name: "Zebra Shark",
+    latin: "Stegostoma tigrinum",
+    category: "shark",
+    blurb: "Short rounded head, body done by half-length, then a long ribbon tail fin. Broad rounded pectorals, pale back ridges and spotted sandy skin.",
+    locomotion: "shark",
+    reach: 0.19,
+    frontReach: 0,
+    defaultSize: 0.7,
+    speedScale: 1,
+    agilityScale: 1,
+    maxBend: 0.16,
+    huntStyle: "predator",
+    tint: [1.08, 0.97, 0.74],
   },
 };
 
@@ -649,20 +785,34 @@ function sampleMantaRay(inp: SampleInput, out: SampleOutput) {
 // ── 3. SPOTTED EAGLE RAY (Aetobatus narinari) ───────────────────────────────
 
 function eagleRayOcelli(s: number, v: number, L: number, cw: number, ch: number): number {
-  if (s < 0.065 || s > 0.40) return 0;
-  const pu = cw * 1.42;
-  const pv = ch * 1.15;
+  if (s < 0.045 || s > 0.41) return 0;
+  // Denser jittered lattice than a plain grid, with per-spot size variation:
+  // the real disc is blanketed in white spots of many sizes, not uniform dots.
+  const pu = cw * 1.28;
+  const pv = ch * 1.02;
   const gu = (s * L) / pu;
   const gv = v / pv;
   const cu = Math.floor(gu);
   const cv = Math.floor(gv);
-  if (hash3(cu, cv, 41) < 0.10) return 0;
-  const du = (gu - cu - 0.28 - 0.44 * hash3(cu, cv, 11)) * pu;
-  const dv = (gv - cv - 0.28 - 0.44 * hash3(cu, cv, 23)) * pv;
-  const d2 = du * du + dv * dv;
-  const r = Math.max(3.8, cw * 0.42);
-  if (d2 < r * r) {
-    return hash3(cu, cv, 59) > 0.26 ? FLAG_SPOT : FLAG_FLECK;
+  if (hash3(cu, cv, 41) >= 0.08) {
+    const du = (gu - cu - 0.28 - 0.44 * hash3(cu, cv, 11)) * pu;
+    const dv = (gv - cv - 0.28 - 0.44 * hash3(cu, cv, 23)) * pv;
+    const sizeVar = 0.72 + 0.65 * hash3(cu, cv, 71);
+    const r = Math.max(3.4, cw * 0.40) * sizeVar;
+    if (du * du + dv * dv <= r * r) {
+      return hash3(cu, cv, 59) > 0.22 ? FLAG_SPOT : FLAG_FLECK;
+    }
+  }
+  // Satellite pinpoint flecks on the half-offset lattice, for a finer speckle field.
+  const gu2 = gu + 0.5;
+  const gv2 = gv + 0.5;
+  const c2u = Math.floor(gu2);
+  const c2v = Math.floor(gv2);
+  if (hash3(c2u, c2v, 53) > 0.55) {
+    const du2 = (gu2 - c2u - 0.3 - 0.4 * hash3(c2u, c2v, 67)) * pu;
+    const dv2 = (gv2 - c2v - 0.3 - 0.4 * hash3(c2u, c2v, 79)) * pv;
+    const r2 = Math.max(2.2, cw * 0.24);
+    if (du2 * du2 + dv2 * dv2 <= r2 * r2) return FLAG_FLECK;
   }
   return 0;
 }
@@ -671,14 +821,15 @@ function sampleEagleRay(inp: SampleInput, out: SampleOutput) {
   const { s, sExt, v, a, sign, nx, ny, L, phase, turn, cw, ch } = inp;
   const bank = clamp(turn * 0.42, -0.25, 0.25);
 
-  // Pointed duck-bill snout extending gracefully ahead of the wings.
-  if (sExt >= -0.068 && sExt <= 0.06) {
-    const tSnout = clamp((sExt + 0.068) / 0.128, 0, 1);
-    const sw = L * 0.068 * Math.pow(tSnout, 0.72);
+  // Short, blunt, rounded duck-bill snout ahead of the wings: the fast initial
+  // flare (pow 0.48) gives the blunt face of Aetobatus instead of a point.
+  if (sExt >= -0.058 && sExt <= 0.055) {
+    const tSnout = clamp((sExt + 0.058) / 0.113, 0, 1);
+    const sw = L * 0.070 * Math.pow(tSnout, 0.48);
     if (a <= sw) {
       const across = a / (sw || 1);
-      // Prominent lateral eyes behind the duck bill.
-      if (sExt > 0.008 && sExt < 0.036 && across > 0.68) {
+      // Prominent lateral eyes just behind the bill, at the widest part of the head.
+      if (sExt > 0.008 && sExt < 0.038 && across > 0.66) {
         out.hit = true;
         out.flag = FLAG_EYE;
         out.shade = 0;
@@ -687,11 +838,17 @@ function sampleEagleRay(inp: SampleInput, out: SampleOutput) {
       out.hit = true;
       out.flag = FLAG_BODY;
       out.shade = dorsalLight(nx, ny, across, 0.48);
+      // White head spots run right up the bill base.
+      const headSpot = eagleRayOcelli(sExt, v, L, cw, ch);
+      if (headSpot && across < 0.82) {
+        out.flag = headSpot;
+        out.shade = clamp(out.shade + 0.28, 0.45, 1.0);
+      }
       return;
     }
   }
 
-  if (sExt < -0.068) return;
+  if (sExt < -0.058) return;
 
   // Razor-sleek angular chevron wings with brisk soaring beat.
   const beatPhase = phase * 1.45;
@@ -700,33 +857,44 @@ function sampleEagleRay(inp: SampleInput, out: SampleOutput) {
 
   if (a <= maxSpan && s <= 0.42) {
     const k = a / (maxSpan || 1);
-    const tipWave = 0.022 * Math.sin(beatPhase - k * 2.35) * k;
-    const leadS = 0.025 + 0.225 * Math.pow(k, 1.04) + tipWave;
-    const trailS = 0.405 - 0.125 * Math.pow(k, 0.88) - 0.036 * Math.sin(k * Math.PI) + tipWave;
+    // Quadratic tip lag: the falcate tips flick through the beat well behind the root.
+    const tipWave = 0.030 * Math.sin(beatPhase - k * 2.6) * k * k;
+    const leadS = 0.020 + 0.255 * Math.pow(k, 1.08) - 0.012 * Math.sin(k * Math.PI) + tipWave;
+    const trailS = 0.410 - 0.115 * Math.pow(k, 0.9) - 0.034 * Math.sin(k * Math.PI) + tipWave;
 
     if (s >= leadS && s <= trailS) {
-      const wingSlope = Math.cos(beatPhase - k * 2.35) * smoothstep(0.1, 0.85, k);
+      const wingSlope = Math.cos(beatPhase - k * 2.6) * smoothstep(0.08, 0.9, k);
       const chordPos = (s - leadS) / Math.max(0.01, trailS - leadS);
       const arch = 1 - Math.pow(chordPos * 2 - 1, 2);
+      // Sunlit leading-edge band fading into the disc.
+      const leadGlow = (1 - smoothstep(0, 0.18, chordPos)) * 0.09;
       let shade = clamp(
-        0.26 + 0.20 * Math.exp(-k * k * 20) + 0.14 * arch + 0.24 * wingSlope + (nx * -0.1 + ny * -0.14) * k,
+        0.26 + 0.20 * Math.exp(-k * k * 20) + 0.14 * arch + 0.24 * wingSlope + leadGlow + (nx * -0.1 + ny * -0.14) * k,
         0.08,
         0.94,
       );
       let flag = k > 0.35 ? FLAG_FIN : FLAG_BODY;
 
-      // Starry white ocelli spots across the deep navy disc (leaving leading edge & tips crisp).
-      if (k < 0.90 && chordPos > 0.06 && chordPos < 0.94) {
+      // Large oval spiracles just behind and outside the eyes — the ray's
+      // intake openings, missing from a plain chevron disc.
+      const spS = (s - 0.070) / 0.024;
+      const spA = (a - L * 0.074) / (L * 0.021);
+      if (spS * spS + spA * spA < 1) {
+        flag = FLAG_MARK;
+        shade *= 0.32;
+      } else if (k < 0.90 && chordPos > 0.06 && chordPos < 0.94) {
+        // Starry white ocelli spots across the deep navy disc (leaving leading edge & tips crisp).
         const spot = eagleRayOcelli(s, v, L, cw, ch);
         if (spot) {
           flag = spot;
-          shade = clamp(shade + 0.26, 0.45, 1.0);
+          shade = clamp(shade + 0.28, 0.48, 1.0);
         }
       }
 
-      if (s > 0.365 && s < 0.41 && k < 0.04) {
+      // Small dorsal finlet on the centreline at the tail root.
+      if (s > 0.37 && s < 0.435 && k < 0.05) {
         flag = FLAG_RIDGE;
-        shade = 0.9;
+        shade = 0.88;
       }
 
       out.hit = true;
@@ -736,21 +904,36 @@ function sampleEagleRay(inp: SampleInput, out: SampleOutput) {
     }
   }
 
-  // Pelvic fins at the tail root.
+  // Stinging spine on the centreline at the tail base — a narrow dark blade
+  // riding the first stretch of the whip (checked before the paired pelvic
+  // fins so the centreline stripe wins over their inner edges).
+  if (s >= 0.42 && s <= 0.50 && a <= Math.max(cw * 0.28, L * 0.008)) {
+    out.hit = true;
+    out.flag = FLAG_MARK;
+    out.shade = 0.18;
+    return;
+  }
+
+  // Pelvic fins at the tail root, root-lit like the fins they trail.
   if (s >= 0.37 && s <= 0.46 && a <= L * 0.072) {
     const t = (s - 0.37) / 0.09;
-    if (a <= L * 0.072 * Math.sin(t * Math.PI)) {
+    const pwHalf = L * 0.072 * Math.sin(t * Math.PI);
+    if (a <= pwHalf) {
       out.hit = true;
       out.flag = FLAG_FIN;
-      out.shade = 0.34;
+      out.shade = 0.26 + 0.20 * (1 - a / (pwHalf || 1));
       return;
     }
   }
 
-  // Extra-long sinuous whip tail (60% of length!) with unbroken cell floor.
+  // Extra-long sinuous whip tail (60% of length!) with a muscular base bulge
+  // tapering into the unbroken-cell floor.
   if (s >= 0.39) {
     const kt = (s - 0.39) / 0.61;
-    const tw = Math.max(cw * 0.45 * (1 - 0.35 * kt), L * (0.017 * Math.pow(1 - kt, 1.3) + 0.0055));
+    const tw = Math.max(
+      cw * 0.45 * (1 - 0.35 * kt),
+      L * (0.017 * Math.pow(1 - kt, 1.3) + 0.0055 + 0.009 * Math.exp(-kt * 5)),
+    );
     if (a <= tw) {
       out.hit = true;
       out.flag = FLAG_FIN;
@@ -1307,5 +1490,11 @@ export function sampleCreature(inp: SampleInput, out: SampleOutput) {
     case "orca":
       sampleOrca(inp, out);
       break;
+    default: {
+      // Upstream stackedlol/ascii-sharks roster, sampled verbatim (src/sharks.ts).
+      const kind = inp.kind;
+      if (isUpstreamSharkKind(kind)) sampleUpstreamShark({ ...inp, kind }, out);
+      break;
+    }
   }
 }
